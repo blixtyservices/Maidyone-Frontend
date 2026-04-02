@@ -1,0 +1,24 @@
+Place all your PNG images here:
+- splash2.png
+- splash3.png
+- eyeon.png
+- eyeoff.png
+- google.png
+- apple.png
+- facebook.png
+- user.png
+- wallet.png
+- filter.png
+- bucket.png
+- star.png
+- search.png
+- brush.png
+- kyc.png
+- bgcheck.png
+- profesiionaltraining.png
+- toprated.png
+- edit.png
+- profile.png
+- address.png
+- help.png
+- logout.png
