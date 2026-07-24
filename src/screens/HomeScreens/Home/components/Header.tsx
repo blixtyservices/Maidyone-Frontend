@@ -15,12 +15,21 @@ import Images from '../../../../assets/images';
 import {Fonts} from '../../../../constants/fonts';
 type HeaderProps = {
   onProfilePress: () => void;
+  onMenuPress: () => void;
+  onNotificationPress: () => void;
 };
 
-const Header = ({onProfilePress}: HeaderProps) => {
+const Header = ({onProfilePress, onMenuPress, onNotificationPress}: HeaderProps) => {
   return (
     <View style={styles.header}>
       <View style={styles.headerRow}>
+        <TouchableOpacity style={styles.menuBtn} onPress={onMenuPress}>
+          <Image
+            source={Images.menu}
+            style={styles.menuIcon}
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
         <TouchableOpacity
           style={styles.avatarContainer}
           onPress={onProfilePress}>
@@ -34,9 +43,9 @@ const Header = ({onProfilePress}: HeaderProps) => {
           <Text style={styles.headerName}>Raj Thakur</Text>
           <Text style={styles.headerSubtext}>Hii, Welcome Back!</Text>
         </View>
-        <TouchableOpacity style={styles.notificationBtn}>
+        <TouchableOpacity style={styles.notificationBtn} onPress={onNotificationPress}>
           <Image
-            source={Images.wallet}
+            source={Images.notification}
             style={styles.notifIcon}
             resizeMode="contain"
           />
@@ -47,7 +56,7 @@ const Header = ({onProfilePress}: HeaderProps) => {
       <View style={styles.locationRow}>
         <View style={styles.locationIconContainer}>
           <Image
-            source={Images.filter}
+            source={Images.address}
             style={styles.locationIconImg}
             resizeMode="contain"
           />
@@ -113,10 +122,28 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     justifyContent: 'center',
     alignItems: 'center',
+    marginLeft: wp(2),
   },
   notifIcon: {
     width: wp(5),
     height: wp(5),
+    tintColor: Colors.white,
+  },
+  menuBtn: {
+    width: wp(9),
+    height: wp(9),
+    borderRadius: wp(5),
+    backgroundColor: Colors.primary,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: wp(2),
+  },
+  menuIcon: {
+    width: wp(5),
+    height: wp(5),
+    tintColor: Colors.white,
   },
   locationRow: {
     flexDirection: 'row',

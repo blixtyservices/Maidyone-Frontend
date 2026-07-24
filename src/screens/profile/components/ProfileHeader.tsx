@@ -5,7 +5,6 @@ import {
   StyleSheet,
   TouchableOpacity,
   Image,
-  Platform,
   StatusBar,
 } from 'react-native';
 import {Colors} from '../../../constants/colors';
@@ -14,21 +13,15 @@ import Images from '../../../assets/images';
 
 import {Fonts} from '../../../constants/fonts';
 type Props = {
-  profileImage: string | null;
+  title?: string;
   onBackPress: () => void;
-  onEditPress: () => void;
-  onCameraPress: () => void;
 };
 
-const ProfileHeader = ({
-  profileImage,
-  onBackPress,
-  onEditPress,
-  onCameraPress,
-}: Props) => {
+const ProfileHeader = ({title = 'Account & Profile', onBackPress}: Props) => {
   return (
     <View style={styles.header}>
-      <View style={styles.headerTop}>
+      <StatusBar backgroundColor="#FFFFFF" barStyle="dark-content" />
+      <View style={styles.headerContent}>
         <TouchableOpacity style={styles.backBtn} onPress={onBackPress}>
           <Image
             source={Images.back}
@@ -36,39 +29,8 @@ const ProfileHeader = ({
             resizeMode="contain"
           />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>My Profile</Text>
+        <Text style={styles.headerTitle}>{title}</Text>
         <View style={styles.placeholder} />
-      </View>
-
-      <View style={styles.profileRow}>
-        <View style={styles.avatarWrapper}>
-          <View style={styles.avatarContainer}>
-            <Image
-              source={profileImage ? {uri: profileImage} : Images.user}
-              style={styles.avatar}
-              resizeMode="cover"
-            />
-          </View>
-          <TouchableOpacity style={styles.cameraBtn} onPress={onCameraPress}>
-            <Image
-              source={Images.camera}
-              style={styles.cameraIcon}
-              resizeMode="contain"
-            />
-          </TouchableOpacity>
-        </View>
-        <View style={styles.profileInfo}>
-          <Text style={styles.profileName}>Nitin Thakur</Text>
-          <Text style={styles.profileEmail}>nitin@gmail.com</Text>
-          <Text style={styles.profilePhone}>+91 93034 82602</Text>
-        </View>
-        <TouchableOpacity style={styles.editBtn} onPress={onEditPress}>
-          <Image
-            source={Images.edit}
-            style={styles.editIcon}
-            resizeMode="contain"
-          />
-        </TouchableOpacity>
       </View>
     </View>
   );
@@ -76,99 +38,35 @@ const ProfileHeader = ({
 
 const styles = StyleSheet.create({
   header: {
-    backgroundColor: '#1496A3',
-    paddingTop:
-      Platform.OS === 'ios' ? hp(6) : (StatusBar.currentHeight || 0) + hp(1),
-    paddingBottom: hp(3),
-    paddingHorizontal: wp(5),
+    backgroundColor: Colors.white,
+    paddingTop: StatusBar.currentHeight || 0,
   },
-  headerTop: {
+  headerContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: hp(3),
+    paddingVertical: hp(1),
+    paddingHorizontal: wp(5),
   },
   backBtn: {
     justifyContent: 'center',
     alignItems: 'center',
+    width: wp(12),
+    height: wp(12),
   },
   backIcon: {
-    width: wp(8),
-    height: wp(8),
+    width: wp(10),
+    height: wp(10),
   },
   headerTitle: {
     fontSize: fp(18),
     fontFamily: Fonts.Bold,
-    color: Colors.white,
+    color: Colors.textDark,
+    flex: 1,
+    textAlign: 'center',
   },
   placeholder: {
     width: wp(8),
-  },
-  profileRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  avatarWrapper: {
-    position: 'relative',
-  },
-  avatarContainer: {
-    width: wp(18),
-    height: wp(18),
-    borderRadius: wp(9),
-    overflow: 'hidden',
-    borderWidth: 3,
-    borderColor: Colors.white,
-  },
-  avatar: {
-    width: '100%',
-    height: '100%',
-  },
-  cameraBtn: {
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-    width: wp(7),
-    height: wp(7),
-    borderRadius: wp(3.5),
-    backgroundColor: Colors.white,
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 1},
-    shadowOpacity: 0.2,
-    shadowRadius: 2,
-  },
-  cameraIcon: {
-    width: wp(3.5),
-    height: wp(3.5),
-  },
-  profileInfo: {
-    flex: 1,
-    marginLeft: wp(4),
-  },
-  profileName: {
-    fontSize: fp(18),
-    fontFamily: Fonts.Bold,
-    color: Colors.white,
-  },
-  profileEmail: {
-    fontSize: fp(13),
-    color: 'rgba(255,255,255,0.85)',
-    marginTop: hp(0.2),
-  },
-  profilePhone: {
-    fontSize: fp(13),
-    color: 'rgba(255,255,255,0.85)',
-    marginTop: hp(0.2),
-  },
-  editBtn: {
-    padding: wp(2),
-  },
-  editIcon: {
-    width: wp(4),
-    height: wp(4),
-    tintColor: Colors.white,
   },
 });
 

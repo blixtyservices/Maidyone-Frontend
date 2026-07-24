@@ -173,7 +173,8 @@ const PaymentScreen = ({navigation}: Props) => {
       {/* Success Modal */}
       <Modal
         visible={showSuccessModal}
-        transparent
+        transparent={true}
+        statusBarTranslucent={true}
         animationType="fade"
         onRequestClose={() => setShowSuccessModal(false)}>
         <View style={styles.modalOverlay}>
@@ -199,7 +200,8 @@ const PaymentScreen = ({navigation}: Props) => {
       {/* Failed Modal */}
       <Modal
         visible={showFailedModal}
-        transparent
+        transparent={true}
+        statusBarTranslucent={true}
         animationType="fade"
         onRequestClose={() => setShowFailedModal(false)}>
         <View style={styles.modalOverlay}>
@@ -444,7 +446,7 @@ const styles = StyleSheet.create({
   // Modal
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: 'rgba(0,0,0,0.75)',
     justifyContent: 'center',
     alignItems: 'center',
   },

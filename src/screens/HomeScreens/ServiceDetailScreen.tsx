@@ -108,7 +108,7 @@ const ServiceDetailScreen = ({navigation}: Props) => {
         <Text style={styles.headerTitle}>Service Detail</Text>
         <TouchableOpacity
           style={styles.helpBtn}
-          onPress={() => navigation.navigate('HelpSupport')}>
+          onPress={() => navigation.navigate('HelpCenter')}>
           <Image
             source={Images.help1}
             style={styles.helpIcon}
@@ -299,7 +299,7 @@ const ServiceDetailScreen = ({navigation}: Props) => {
         </View>
         <TouchableOpacity
           style={styles.startBookingBtn}
-          onPress={() => navigation.navigate('MyCart')}>
+          onPress={() => navigation.navigate('ScheduleBooking')}>
           <Text style={styles.startBookingText}>Start Booking</Text>
         </TouchableOpacity>
       </View>

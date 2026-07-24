@@ -151,7 +151,7 @@ const AllServicesScreen = ({navigation}: Props) => {
   const [searchText, setSearchText] = useState('');
 
   const handleHelpPress = () => {
-    navigation.navigate('HelpSupport');
+    navigation.navigate('HelpCenter');
   };
 
   return (

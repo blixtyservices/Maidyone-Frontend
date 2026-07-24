@@ -114,7 +114,7 @@ const ManageAddressScreen = ({navigation}: Props) => {
       <View style={styles.bottom}>
         <TouchableOpacity
           style={styles.addBtn}
-          onPress={() => setAddVisible(true)}>
+          onPress={() => navigation.navigate('AddNewAddress' as never)}>
           <Text style={styles.addText}>+ Add New Address</Text>
         </TouchableOpacity>
       </View>

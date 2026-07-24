@@ -81,6 +81,7 @@ const MyProfileScreen = ({navigation}: Props) => {
             <Image
               source={imageUri ? {uri: imageUri} : Images.user}
               style={styles.profileImage}
+              resizeMode="cover"
             />
             <TouchableOpacity
               style={styles.cameraBtn}
@@ -99,10 +100,8 @@ const MyProfileScreen = ({navigation}: Props) => {
           <View style={styles.inputBox}>
             <Image
               source={Images.user1}
-              style={[
-                styles.inputIcon,
-                {width: wp(6), height: wp(6), resizeMode: 'contain'},
-              ]}
+              style={styles.inputIcon}
+              resizeMode="contain"
             />
             <TextInput
               style={styles.input}
@@ -118,7 +117,7 @@ const MyProfileScreen = ({navigation}: Props) => {
         <View style={styles.fieldContainer}>
           <Text style={styles.fieldLabel}>Email Address</Text>
           <View style={styles.inputBox}>
-            <Image source={Images.mail} style={styles.inputIcon} />
+            <Image source={Images.mail} style={styles.inputIcon} resizeMode="contain" />
             <TextInput
               style={styles.input}
               value={email}
@@ -201,7 +200,7 @@ const styles = StyleSheet.create({
     paddingBottom: hp(1.5),
   },
 
-  backIcon: {width: wp(10), height: wp(10)},
+  backIcon: {width: wp(10), height: wp(10), resizeMode: 'contain'},
 
   headerTitle: {
     fontSize: fp(18),
@@ -219,6 +218,7 @@ const styles = StyleSheet.create({
     width: wp(28),
     height: wp(28),
     borderRadius: wp(14),
+    backgroundColor: '#F2FAFB',
   },
 
   cameraBtn: {
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  cameraIcon: {width: wp(4), height: wp(4), tintColor: Colors.white},
+  cameraIcon: {width: wp(4), height: wp(4), tintColor: Colors.white, resizeMode: 'contain'},
 
   profileName: {
     fontSize: fp(18),

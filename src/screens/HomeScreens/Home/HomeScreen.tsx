@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -6,7 +6,6 @@ import {
   StatusBar,
   TouchableOpacity,
   ScrollView,
-  Platform,
 } from 'react-native';
 import {Colors} from '../../../constants/colors';
 import {wp, hp, fp} from '../../../constants/responsive';
@@ -22,6 +21,7 @@ import MostBooked from './components/MostBooked';
 import Rebook from './components/Rebook';
 import VerifiedBadges from './components/VerifiedBadges';
 import Footer from './components/Footer';
+import SideDrawer from './components/SideDrawer';
 
 import {Fonts} from '../../../constants/fonts';
 type Props = {
@@ -29,11 +29,17 @@ type Props = {
 };
 
 const HomeScreen = ({navigation}: Props) => {
+  const [drawerVisible, setDrawerVisible] = useState(false);
+
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor={Colors.white} barStyle="dark-content" />
 
-      <Header onProfilePress={() => navigation.navigate('Profile')} />
+      <Header
+        onProfilePress={() => navigation.navigate('Profile')}
+        onMenuPress={() => setDrawerVisible(true)}
+        onNotificationPress={() => navigation.navigate('NotificationPreferences')}
+      />
 
       <ScrollView
         style={styles.scrollView}
@@ -43,12 +49,12 @@ const HomeScreen = ({navigation}: Props) => {
         <SearchBar />
 
         {/* Schedule Button */}
-        <TouchableOpacity style={styles.scheduleBtn}>
+        <TouchableOpacity style={styles.scheduleBtn} onPress={() => navigation.navigate('ExploreServices')}>
           <Text style={styles.scheduleBtnText}>Schedule Services</Text>
         </TouchableOpacity>
 
         <ServicesGrid
-          onSeeAll={() => navigation.navigate('AllServices')}
+          onSeeAll={() => navigation.navigate('ExploreServices')}
           onServicePress={() => navigation.navigate('SelectService')}
         />
         <ExploreServices
@@ -62,6 +68,12 @@ const HomeScreen = ({navigation}: Props) => {
         <VerifiedBadges />
         <Footer />
       </ScrollView>
+
+      <SideDrawer
+        visible={drawerVisible}
+        onClose={() => setDrawerVisible(false)}
+        onNavigate={(route) => navigation.navigate(route as never)}
+      />
     </View>
   );
 };

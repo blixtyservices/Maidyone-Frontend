@@ -1,6 +1,6 @@
 // TermsScreen.tsx
 
-import React from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -11,20 +11,43 @@ import {
   ScrollView,
   Image,
   Alert,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
 } from 'react-native';
+
 import {wp, hp, fp} from '../../constants/responsive';
 import {Colors} from '../../constants/colors';
 import Images from '../../assets/images';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import type {RootStackParamList} from '../../navigation/AppNavigator';
-
 import {Fonts} from '../../constants/fonts';
+
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'TermsScreen'>;
 };
 
 const TermsScreen = ({navigation}: Props) => {
+  const [hasScrolledToBottom, setHasScrolledToBottom] = useState(false);
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const {layoutMeasurement, contentOffset, contentSize} = event.nativeEvent;
+
+    const paddingToBottom = 20;
+
+    const isBottomReached =
+      layoutMeasurement.height + contentOffset.y >=
+      contentSize.height - paddingToBottom;
+
+    if (isBottomReached) {
+      setHasScrolledToBottom(true);
+    }
+  };
+
   const handleAgree = () => {
+    if (!hasScrolledToBottom) {
+      return;
+    }
+
     Alert.alert(
       'Agreement',
       'Do you agree to the Terms & Conditions?',
@@ -60,7 +83,9 @@ const TermsScreen = ({navigation}: Props) => {
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Image source={Images.back} style={styles.backIcon} />
         </TouchableOpacity>
+
         <Text style={styles.headerTitle}>Terms & Conditions</Text>
+
         <View style={{width: wp(10)}} />
       </View>
 
@@ -70,7 +95,11 @@ const TermsScreen = ({navigation}: Props) => {
           Terms and Conditions – Maidyone Networking Rooms
         </Text>
 
-        <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          style={styles.scroll}
+          showsVerticalScrollIndicator={false}
+          onScroll={handleScroll}
+          scrollEventThrottle={16}>
           <Text style={styles.text}>
             By joining or creating a networking room on Adysme, you agree to
             follow the terms and conditions outlined below. These rules are
@@ -135,8 +164,18 @@ const TermsScreen = ({navigation}: Props) => {
         </ScrollView>
 
         {/* Button */}
-        <TouchableOpacity style={styles.btn} onPress={handleAgree}>
-          <Text style={styles.btnText}>AGREE</Text>
+        <TouchableOpacity
+          style={[styles.btn, hasScrolledToBottom && styles.btnActive]}
+          onPress={handleAgree}
+          activeOpacity={0.8}
+          disabled={!hasScrolledToBottom}>
+          <Text
+            style={[
+              styles.btnText,
+              hasScrolledToBottom && styles.btnTextActive,
+            ]}>
+            AGREE
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -224,11 +263,19 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
 
+  btnActive: {
+    backgroundColor: '#1496A3',
+  },
+
   btnText: {
     color: '#1496A3',
     fontFamily: Fonts.Bold,
     letterSpacing: 1,
     fontSize: fp(14),
+  },
+
+  btnTextActive: {
+    color: '#FFFFFF',
   },
 
   // Background circles

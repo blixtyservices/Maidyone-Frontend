@@ -24,7 +24,14 @@ type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'MyCart'>;
 };
 
-const cartItems = [
+type CartItem = {
+  name: string;
+  provider: string;
+  price: number;
+  image: string;
+};
+
+const initialCartItems: CartItem[] = [
   {
     name: 'Room cleaning',
     provider: 'Fashion Hub',
@@ -105,16 +112,16 @@ const getCartImage = (key: string) => {
 };
 
 const MyCartScreen = ({navigation}: Props) => {
+  const [cartItems, setCartItems] = useState<CartItem[]>(initialCartItems);
   const [quantities, setQuantities] = useState<{[key: number]: number}>(
-    cartItems.reduce((acc, _, index) => ({...acc, [index]: 1}), {}),
+    initialCartItems.reduce((acc, _, index) => ({...acc, [index]: 1}), {}),
   );
   const [couponCode, setCouponCode] = useState('');
   const [likedServices, setLikedServices] = useState<{[key: number]: boolean}>(
     {},
   );
-  const [addressModalVisible, setAddressModalVisible] = useState(false);
-  const [selectedAddress, setSelectedAddress] = useState(addresses[0]);
   const [showAddressPopup, setShowAddressPopup] = useState(false);
+  const [selectedAddress, setSelectedAddress] = useState(addresses[0]);
 
   const toggleLike = (index: number) => {
     setLikedServices(prev => ({...prev, [index]: !prev[index]}));
@@ -124,10 +131,29 @@ const MyCartScreen = ({navigation}: Props) => {
     setQuantities(prev => {
       const newQty = (prev[index] || 1) + delta;
       if (newQty < 1) {
-        return prev;
+        // Remove item from cart
+        const newCart = cartItems.filter((_, i) => i !== index);
+        setCartItems(newCart);
+        const newQuantities: {[key: number]: number} = {};
+        newCart.forEach((_, i) => {
+          newQuantities[i] = i < index ? (prev[i] || 1) : (prev[i + 1] || 1);
+        });
+        return newQuantities;
       }
       return {...prev, [index]: newQty};
     });
+  };
+
+  const addToCart = (service: typeof moreServices[0]) => {
+    const newItem: CartItem = {
+      name: service.name,
+      provider: 'Service Provider',
+      price: parseInt(service.price.replace('₹', ''), 10),
+      image: service.image,
+    };
+    const newIndex = cartItems.length;
+    setCartItems(prev => [...prev, newItem]);
+    setQuantities(prev => ({...prev, [newIndex]: 1}));
   };
 
   const handleSelectAddress = (address: (typeof addresses)[0]) => {
@@ -224,7 +250,7 @@ const MyCartScreen = ({navigation}: Props) => {
                   style={styles.moreCardImage}
                   resizeMode="cover"
                 />
-                <TouchableOpacity
+                {/* <TouchableOpacity
                   style={styles.heartBtn}
                   onPress={() => toggleLike(index)}>
                   <Image
@@ -234,7 +260,7 @@ const MyCartScreen = ({navigation}: Props) => {
                     style={styles.heartIcon}
                     resizeMode="contain"
                   />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
                 <View style={styles.ratingContainer}>
                   <Image
                     source={Images.star1}
@@ -260,7 +286,7 @@ const MyCartScreen = ({navigation}: Props) => {
                   />
                   <Text style={styles.moreCardTimeText}>{item.time}</Text>
                 </View>
-                <TouchableOpacity style={styles.plusBtn}>
+                <TouchableOpacity style={styles.plusBtn} onPress={() => addToCart(item)}>
                   <Image
                     source={Images.plus}
                     style={styles.plusIcon}
@@ -332,7 +358,7 @@ const MyCartScreen = ({navigation}: Props) => {
               <Text style={styles.modalTitle}>Select Delivery Address</Text>
               <TouchableOpacity onPress={() => setShowAddressPopup(false)}>
                 <Image
-                  source={Images.close}
+                  source={Images.cross}
                   style={styles.closeIcon}
                   resizeMode="contain"
                 />

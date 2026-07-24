@@ -31,11 +31,21 @@ const Images = {
   clock: require('./clock.png'),
   camera: require('./camera.png'),
   help1: require('./help1.png'),
-  heart: require('./heart.png'),
-  filledheart: require('./filledheart.png'),
+  // heart: require('./heart.png'),
+  // filledheart: require('./filledheart.png'),
   plus: require('./plus.png'),
   star1: require('./star1.png'),
   tick: require('./tick.png'),
+  tick1: require('./tick1.png'),
+  schedule: require('./schedule.png'),
+  msg: require('./msg.png'),
+  bed: require('./bed.png'),
+  toilet: require('./toilet.png'),
+  window: require('./window.png'),
+  reorder: require('./reorder.png'),
+  canceled: require('./canceled.png'),
+  completed: require('./completed.png'),
+  user2: require('./user2.png'),
   cross: require('./cross.png'),
   mop: require('./mop.png'),
   roomcleaning: require('./roomcleaning.png'),
@@ -60,10 +70,63 @@ const Images = {
   rebook: require('./rebook.png'),
 
   home2: require('./home2.png'),
+  refferal: require('./refferal.png'),
+  star3: require('./star3.png'),
+  offer1: require('./offer1.png'),
+  setting2: require('./setting2.png'),
 
   star22: require('./star22.png'),
 
   star2: require('./star2.png'),
+
+  sofa: require('./sofa.png'),
+
+  bathroom: require('./bathroom.png'),
+
+  rightarrow: require('./rightarrow.png'),
+
+  solarhome: require('./solarhome.png'),
+
+  spark: require('./spark.png'),
+
+  calender: require('./calender.png'),
+
+  notification: require('./notification.png'),
+  menu: require('./menu.png'),
+  profile1: require('./Profile1.png'),
+  language: require('./language.png'),
+  setting: require('./Setting.png'),
+  wallet2: require('./wallet2.png'),
+  faq: require('./faq.png'),
+  logout2: require('./logout2.png'),
+  address1: require('./address1.png'),
+  headphone: require('./headphone.png'),
+  msg: require('./msg.png'),
+  refferal: require('./refferal.png'),
+  technical: require('./technical.png'),
+  right1: require('./right1.png'),
+  faqmsg: require('./faqmsg.png'),
+  refund: require('./refund.png'),
+  order: require('./order.png'),
+  privacypolicy: require('./privacypolicy.png'),
+
+  // Profile section images
+  profile_profile: require('./Profile/profile.png'),
+  profile_edit: require('./Profile/edit.png'),
+  profile_membership: require('./Profile/membership.png'),
+  profile_orders: require('./Profile/orders.png'),
+  profile_address: require('./Profile/address.png'),
+  profile_personalinformation: require('./Profile/personalinformation.png'),
+  profile_changepassword: require('./Profile/changepassword.png'),
+  profile_notification: require('./Profile/notification.png'),
+  profile_savedaddress: require('./Profile/savedaddress.png'),
+  profile_paymentmethods: require('./Profile/paymentmethods.png'),
+  profile_mybookings: require('./Profile/mybookings.png'),
+  profile_offers: require('./Profile/offers.png'),
+  profile_walletrewards: require('./Profile/wallet&rewards.png'),
+  profile_helpcenter: require('./Profile/helpcenter.png'),
+  profile_terms: require('./Profile/terms.png'),
+  profile_logout: require('./Profile/logout.png'),
 };
 
 export default Images;

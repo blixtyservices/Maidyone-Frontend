@@ -121,7 +121,7 @@ const SelectServiceScreen = ({navigation}: Props) => {
         <Text style={styles.headerTitle}>Select Services</Text>
         <TouchableOpacity
           style={styles.helpBtn}
-          onPress={() => navigation.navigate('HelpSupport')}>
+          onPress={() => navigation.navigate('HelpCenter')}>
           <Image
             source={Images.help1}
             style={styles.helpIcon}
@@ -265,7 +265,7 @@ const SelectServiceScreen = ({navigation}: Props) => {
                   style={styles.moreCardImage}
                   resizeMode="cover"
                 />
-                <TouchableOpacity
+                {/* <TouchableOpacity
                   style={styles.heartBtn}
                   onPress={() => toggleLike(index)}>
                   <Image
@@ -275,7 +275,7 @@ const SelectServiceScreen = ({navigation}: Props) => {
                     style={styles.heartIcon}
                     resizeMode="contain"
                   />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
                 <View style={styles.ratingContainer}>
                   <Image
                     source={Images.star1}
@@ -331,7 +331,7 @@ const SelectServiceScreen = ({navigation}: Props) => {
           ]}
           onPress={() => {
             if (selectedSize !== null) {
-              navigation.navigate('MyCart');
+              navigation.navigate('ScheduleBooking');
             }
           }}
           disabled={selectedSize === null}>
@@ -490,7 +490,7 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
   },
   sizeCardSelected: {
-    borderColor: '#1496A3',
+    borderColor: '#269D93',
     borderWidth: 1.5,
   },
   sizeIconContainer: {
@@ -519,15 +519,20 @@ const styles = StyleSheet.create({
     color: Colors.textDark,
   },
   badgeContainer: {
-    backgroundColor: '#FEE4C6',
-    borderRadius: wp(2),
-    paddingHorizontal: wp(2),
-    paddingVertical: hp(0.2),
+    backgroundColor: '#0EA5A4 ',
+    borderRadius: wp(1.8),
+    paddingHorizontal: wp(2.5),
+    paddingVertical: hp(0.3),
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: wp(1),
+    borderColor: '#1496A3', //#1496A3
+    borderWidth: 1,
   },
   badgeText: {
     fontSize: fp(9),
     fontFamily: Fonts.Bold,
-    color: '#000000',
+    color: 'black',
   },
   sizeDesc: {
     fontSize: fp(11),
@@ -537,7 +542,7 @@ const styles = StyleSheet.create({
   sizePrice: {
     fontSize: fp(16),
     fontFamily: Fonts.Bold,
-    color: Colors.textDark,
+    color: '#269D93',
     marginRight: wp(3),
   },
   radioOuter: {
@@ -545,18 +550,18 @@ const styles = StyleSheet.create({
     height: wp(5),
     borderRadius: wp(2.5),
     borderWidth: 2,
-    borderColor: '#D1D5DB',
+    borderColor: '#269D93',
     justifyContent: 'center',
     alignItems: 'center',
   },
   radioOuterSelected: {
-    borderColor: '#1496A3',
+    borderColor: '#269D93',
   },
   radioInner: {
     width: wp(2.5),
     height: wp(2.5),
     borderRadius: wp(1.25),
-    backgroundColor: '#1496A3',
+    backgroundColor: '#269D93',
   },
 
   // Tags

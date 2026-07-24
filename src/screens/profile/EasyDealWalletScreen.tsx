@@ -40,42 +40,10 @@ const EasyDealWalletScreen = ({navigation}: Props) => {
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
         {/* Wallet Card */}
-        <View style={styles.walletCard}>
+        {/* <View style={styles.walletCard}>
           <Text style={styles.balanceLabel}>Available Balance</Text>
           <Text style={styles.balanceAmount}>₹ 2,450</Text>
-
-          <View style={styles.walletActions}>
-            <TouchableOpacity style={styles.actionBtn}>
-              <Text style={styles.actionText}>Add Money</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.actionBtnOutline}>
-              <Text style={styles.actionTextOutline}>Withdraw</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* Quick Options */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Quick Actions</Text>
-
-          <View style={styles.quickRow}>
-            <TouchableOpacity style={styles.quickItem}>
-              <Image source={Images.user1} style={styles.quickIcon} />
-              <Text style={styles.quickText}>Send</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.quickItem}>
-              <Image source={Images.mail} style={styles.quickIcon} />
-              <Text style={styles.quickText}>Request</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.quickItem}>
-              <Image source={Images.user} style={styles.quickIcon} />
-              <Text style={styles.quickText}>History</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
+        </View> */}
 
         {/* Transactions */}
         <View style={styles.section}>

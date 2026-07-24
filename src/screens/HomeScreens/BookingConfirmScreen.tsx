@@ -67,7 +67,7 @@ const BookingConfirmScreen = ({navigation}: Props) => {
   };
 
   const handleHelpPress = () => {
-    navigation.navigate('HelpSupport');
+    navigation.navigate('HelpCenter');
   };
 
   return (
@@ -162,7 +162,8 @@ const BookingConfirmScreen = ({navigation}: Props) => {
       {/* Cancel Confirmation Modal */}
       <Modal
         visible={showCancelConfirm}
-        transparent
+        transparent={true}
+        statusBarTranslucent={true}
         animationType="fade"
         onRequestClose={() => setShowCancelConfirm(false)}>
         <View style={styles.modalOverlay}>
@@ -190,7 +191,8 @@ const BookingConfirmScreen = ({navigation}: Props) => {
       {/* Cancelled Modal */}
       <Modal
         visible={showCancelledModal}
-        transparent
+        transparent={true}
+        statusBarTranslucent={true}
         animationType="fade"
         onRequestClose={() => setShowCancelledModal(false)}>
         <View style={styles.modalOverlay}>
@@ -201,8 +203,8 @@ const BookingConfirmScreen = ({navigation}: Props) => {
               resizeMode="contain"
             />
             <Text style={styles.modalTitle}>Booking Cancelled</Text>
-            <Text style={[styles.modalMessage, {color: '#EF4444'}]}>
-              Your booking has been cancelled.
+            <Text style={styles.modalMessage}>
+              Your Booking has been cancelled!
             </Text>
             <TouchableOpacity
               style={styles.modalDoneBtn}
@@ -216,7 +218,8 @@ const BookingConfirmScreen = ({navigation}: Props) => {
       {/* Details Popup Modal */}
       <Modal
         visible={showDetailsModal}
-        transparent
+        transparent={true}
+        statusBarTranslucent={true}
         animationType="slide"
         onRequestClose={() => setShowDetailsModal(false)}>
         <View style={styles.modalOverlay}>
@@ -516,7 +519,7 @@ const styles = StyleSheet.create({
   // Modal
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: 'rgba(0,0,0,0.75)',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -529,15 +532,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   modalIcon: {
-    width: wp(20),
-    height: wp(20),
-    marginBottom: hp(2),
+    width: wp(25),
+    height: wp(25),
+    marginBottom: hp(2.5),
   },
   modalTitle: {
     fontSize: fp(20),
     fontFamily: Fonts.ExtraBold,
     color: Colors.textDark,
     marginBottom: hp(1),
+    textAlign: 'center',
   },
   modalMessage: {
     fontSize: fp(13),
