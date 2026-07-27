@@ -1,4 +1,4 @@
-package com.maidyone;
+package com.maidyone.app;
 
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
